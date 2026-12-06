@@ -1,0 +1,173 @@
+/* Short lessons (spoken explanation + whiteboard lines) taught before the first question of each skill. Keys: "<subject id>/<skill id>". */
+(function (root) {
+  const L = {
+    'math/linear': [`To solve an equation, get x alone by undoing what was done to it, in reverse order. Whatever you do to one side, do to the other so it stays balanced. Example: 2x + 1 = 9. Subtract 1 from both sides to get 2x = 8, then divide both sides by 2 to get x = 4.`,
+      ['Goal: get x alone', 'Undo + and − first, then × and ÷', '2x + 1 = 9 → 2x = 8 → x = 4']],
+    'math/fractions': [`To add or subtract fractions you need a common denominator. To multiply, multiply the tops and multiply the bottoms. To divide, flip the second fraction and multiply. Example: 1/4 + 1/2. Rewrite 1/2 as 2/4, so 1/4 + 2/4 = 3/4.`,
+      ['Add: common denominator', 'Multiply: top × top, bottom × bottom', 'Divide: flip the second, then multiply']],
+    'math/factoring': [`Factoring writes an expression as a product. For x² + bx + c, look for two numbers that multiply to c and add to b. Example: x² + 7x + 12. The numbers 3 and 4 multiply to 12 and add to 7, so it factors as (x + 3)(x + 4). A difference of squares, like x² − 25, factors as (x + 5)(x − 5).`,
+      ['x² + bx + c → find m, n: m×n = c, m+n = b', 'x² + 7x + 12 = (x + 3)(x + 4)', 'A² − B² = (A + B)(A − B)']],
+    'math/percent': [`Percent means out of 100, so 25% is 0.25. To find a percent of a number, multiply by the decimal. For a percent change, divide the change by the original amount. Example: 10% of 60 is 0.1 × 60 = 6. A rise from 20 to 25 is a change of 5, and 5 ÷ 20 = 25%.`,
+      ['% of a number: multiply by the decimal', '% change = change ÷ original', '20 → 25: 5 ÷ 20 = 25%']],
+    'math/exponents': [`An exponent tells you how many times to multiply a number by itself, so 2⁴ = 2 × 2 × 2 × 2 = 16. A square root undoes squaring: the square root of 49 is 7 because 7 × 7 = 49.`,
+      ['2⁴ = 2 × 2 × 2 × 2 = 16', '√49 = 7 because 7 × 7 = 49']],
+    'math/ratios': [`A ratio compares two quantities. To simplify, divide both parts by their greatest common factor, so 10:15 becomes 2:3. To scale, find the multiplier first. Example: if 2 cups of flour make 12 cookies, then 36 cookies is 3 times as many, so you need 6 cups.`,
+      ['Simplify: divide both parts by the same number', '10:15 = 2:3', 'Scale: find the multiplier, apply it to everything']],
+    'math/systems': [`A system is two equations sharing the same unknowns. One method is elimination: add or subtract the equations so one variable cancels. Example: x + y = 7 and x − y = 3. Add them to get 2x = 10, so x = 5. Then 5 + y = 7, so y = 2.`,
+      ['x + y = 7  and  x − y = 3', 'Add: 2x = 10 → x = 5', 'Then y = 2']],
+
+    'chemistry/atoms': [`An atom has protons (positive) and neutrons in the nucleus, with electrons (negative) around it. The number of protons is the atomic number and decides the element. A neutral atom has equal protons and electrons. Valence electrons are the outer ones, and for main-group elements the group number tells you how many: group 17 has 7.`,
+      ['Atomic number = number of protons', 'Neutral atom: protons = electrons', 'Group 17 → 7 valence electrons']],
+    'chemistry/balancing': [`A balanced equation has the same number of each kind of atom on both sides, because atoms are not created or destroyed. You change the coefficients, the big numbers in front, never the small subscripts. Example: H₂ + Cl₂ → HCl has 2 H on the left but only 1 on the right, so write 2HCl: H₂ + Cl₂ → 2HCl.`,
+      ['Count each atom on both sides', 'Change coefficients, not subscripts', 'H₂ + Cl₂ → 2HCl']],
+    'chemistry/moles': [`A mole is a counting unit, 6.02 × 10²³ particles, like a dozen is 12. Molar mass is the mass of one mole in grams, found by adding the atomic masses in the formula. Convert with moles = grams ÷ molar mass. Example: NaCl is 23 + 35.5 = 58.5 g/mol, so 117 g is 2 moles.`,
+      ['Molar mass = sum of atomic masses', 'moles = grams ÷ molar mass', 'NaCl: 58.5 g/mol → 117 g = 2 mol']],
+    'chemistry/ph': [`The pH scale runs from 0 to 14. Below 7 is acidic, 7 is neutral, and above 7 is basic. The formula is pH = −log[H⁺]. Each step of 1 is a tenfold change, so pH 3 is ten times more acidic than pH 4. Example: if [H⁺] = 1 × 10⁻², the pH is 2.`,
+      ['pH < 7 acid, 7 neutral, > 7 base', 'pH = −log[H⁺]', '[H⁺] = 10⁻² → pH 2']],
+
+    'history/rome': [`Rome began as a city-state and became a Republic in 509 BCE, governed by elected officials and the Senate. After Julius Caesar was assassinated in 44 BCE, civil wars followed. His heir Octavian won and, as Augustus in 27 BCE, became the first emperor. Later, Constantine legalized Christianity in 313 CE and founded Constantinople.`,
+      ['509 BCE: Republic begins', '44 BCE: Caesar assassinated', '27 BCE: Augustus, first emperor', '313 CE: Edict of Milan (Constantine)']],
+    'history/revolution': [`In the 1760s and 70s, Britain taxed the colonies to pay for the French and Indian War. Colonists said it was unfair because they had no representatives in Parliament: no taxation without representation. Tension led to the Boston Tea Party in 1773, war in 1775, and the Declaration of Independence on July 4, 1776. George Washington led the Continental Army.`,
+      ['1773: Boston Tea Party', '1775: war begins', '1776: Declaration of Independence', 'Washington leads the army']],
+    'history/industrial': [`Starting in Britain in the late 1700s, the Industrial Revolution moved work from farms and hand craft to machines and factories. Britain had coal, capital, and colonial markets. James Watt's improved steam engine, patented in 1769, powered factories, mines, and later trains. Cities grew fast as people moved to work in them.`,
+      ['Began in Britain, late 1700s', 'Coal + steam power (Watt, 1769)', 'Farms → factories → growing cities']],
+    'history/ww1': [`World War I began in 1914 after Archduke Franz Ferdinand of Austria-Hungary was assassinated in Sarajevo. A web of alliances pulled in the Allies (Britain, France, Russia, later the US) against the Central Powers (Germany, Austria-Hungary, the Ottoman Empire). Trench warfare caused huge losses. The Treaty of Versailles in 1919 ended the war with Germany.`,
+      ['1914: assassination in Sarajevo', 'Allies vs. Central Powers', '1919: Treaty of Versailles']],
+    'history/egypt': [`Ancient Egypt grew along the Nile, whose yearly floods made the land fertile. Pharaohs ruled as god-kings and built pyramids as tombs, like the ones at Giza. Scribes wrote in hieroglyphs, a picture writing that was decoded using the Rosetta Stone.`,
+      ['The Nile: yearly floods, fertile farmland', 'Pharaohs and pyramids (Giza)', 'Hieroglyphs, decoded via the Rosetta Stone']],
+    'history/civilwar': [`The US Civil War, 1861 to 1865, was fought between the Union, the North, and the Confederacy, Southern states that left the Union, mainly over slavery and states' rights. It began at Fort Sumter in 1861. President Abraham Lincoln led the Union, and the Confederacy surrendered in 1865.`,
+      ['1861: war begins at Fort Sumter', 'Union (North) vs. Confederacy (South)', 'Lincoln leads the Union', '1865: Confederacy surrenders']],
+    'history/ww2': [`World War II began in Europe in 1939 when Germany, led by Adolf Hitler, invaded Poland. The Allies, including Britain, the Soviet Union, and the US, fought the Axis powers: Germany, Italy, and Japan. On D-Day, June 6, 1944, Allied troops landed in Normandy. The war ended in 1945.`,
+      ['1939: Germany invades Poland', 'Allies vs. Axis', '1944: D-Day, Normandy', '1945: war ends']],
+    'history/coldwar': [`The Cold War was a rivalry between the United States and the Soviet Union after World War II, fought through arms races, spying, and proxy wars rather than direct battle. Berlin was divided, and the Berlin Wall stood from 1961 until 1989. The Space Race led to the Moon landing in 1969, and the Soviet Union collapsed in 1991.`,
+      ['US vs. Soviet Union, no direct war', '1961–1989: Berlin Wall', '1969: Moon landing', '1991: Soviet Union collapses']],
+
+    'spanish/greetings': [`Here are the basics. "Hola" is hello. "Buenos días" is good morning, "buenas tardes" is good afternoon, and "buenas noches" is good night. To ask someone's name, say "¿Cómo te llamas?" and answer "Me llamo" and your name. When you meet someone, say "Mucho gusto", nice to meet you.`,
+      ['"Hola" = hello', '"Buenos días" = good morning', '"¿Cómo te llamas?" = What is your name?', '"Mucho gusto" = nice to meet you']],
+    'spanish/serestar': [`Spanish has two verbs for "to be". Use "ser" for identity, origin, and lasting traits, like "Yo soy de México". Use "estar" for location and temporary states or feelings, like "Ella está cansada". Ser goes "soy, eres, es, somos, son". Estar goes "estoy, estás, está, estamos, están".`,
+      ['"ser": identity, origin, traits', '"estar": location, feelings, temporary states', 'soy · eres · es · somos · son', 'estoy · estás · está · estamos · están']],
+    'spanish/ar-verbs': [`Regular "-ar" verbs drop the "-ar" and add an ending that matches who is doing the action: "-o" for yo, "-as" for tú, "-a" for él or ella, "-amos" for nosotros, and "-an" for ellos. For example, with "hablar": "hablo, hablas, habla, hablamos, hablan".`,
+      ['hablar → stem "habl-"', 'yo -o · tú -as · él -a', 'nosotros -amos · ellos -an']],
+    'spanish/numcolors': [`Numbers one to ten: "uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez". Then "quince" is fifteen. Colors: "rojo" is red, "azul" is blue, "verde" is green, "amarillo" is yellow, "negro" is black, and "blanco" is white.`,
+      ['1–10: uno dos tres cuatro cinco seis siete ocho nueve diez', '15 = quince', 'rojo red · azul blue · verde green']],
+
+    'geometry/area': [`Perimeter is the distance around a shape, so you add up the sides. Area is the space inside. A rectangle's area is length times width, and a triangle's area is half of base times height. Example: a triangle with base 8 and height 5 has area ½ × 8 × 5 = 20.`,
+      ['Perimeter: add the sides', 'Rectangle area = l × w', 'Triangle area = ½ × base × height']],
+    'geometry/angles': [`The angles of a triangle add up to 180 degrees. Supplementary angles add to 180, and complementary angles add to 90. In a right triangle, the Pythagorean theorem says a² + b² = c², where c is the longest side. Example: legs 5 and 12 give 25 + 144 = 169, so the hypotenuse is 13.`,
+      ['Triangle angles sum to 180°', 'Supplementary = 180°, complementary = 90°', 'a² + b² = c²   (5, 12, 13)']],
+    'geometry/circles': [`The radius is the distance from the center to the edge, and the diameter is twice the radius. Circumference is 2πr and area is πr². Example with radius 4: circumference is 8π and area is 16π.`,
+      ['diameter = 2 × radius', 'Circumference = 2πr', 'Area = πr²']],
+
+    'stats/averages': [`The mean is the total divided by how many values there are. The median is the middle value once the numbers are sorted. The mode is the value that appears most often. Example: for 2, 3, 3, 8, the mean is 16 ÷ 4 = 4, the median is 3, and the mode is 3.`,
+      ['Mean = sum ÷ count', 'Median = middle of the sorted list', 'Mode = most frequent value']],
+    'stats/probability': [`Probability is favorable outcomes divided by total outcomes, from 0 (impossible) to 1 (certain). For independent events, multiply the probabilities. Example: the chance of rolling a 5 on a die is 1/6, and the chance of two heads in a row is ½ × ½ = 1/4.`,
+      ['P = favorable ÷ total', 'Independent events: multiply', 'Two heads: ½ × ½ = 1/4']],
+
+    'calculus/derivatives': [`A derivative measures how fast a function changes, which is the slope of its tangent line. The power rule says the derivative of xⁿ is n times xⁿ⁻¹. Constants in front just stay. Example: the derivative of 4x³ is 4 × 3x² = 12x².`,
+      ['Derivative = slope of the tangent', 'd/dx xⁿ = n·xⁿ⁻¹', '4x³ → 12x²']],
+    'calculus/integrals': [`An integral undoes a derivative and measures area under a curve. For xⁿ the antiderivative is xⁿ⁺¹ divided by n + 1, plus a constant. A limit asks what value a function approaches. Example: the antiderivative of 3x² is x³, and the integral of x from 0 to 4 is 4²/2 = 8.`,
+      ['∫xⁿ dx = xⁿ⁺¹/(n+1) + C', '∫3x² dx = x³ + C', '∫ x dx from 0 to 4 = 8']],
+
+    'physics/motion': [`Speed is distance divided by time. Acceleration is how much the speed changes each second. Starting from rest with constant acceleration, v = a × t, and the distance is d = ½ a t². Example: accelerating at 2 m/s² for 5 seconds gives v = 10 m/s.`,
+      ['speed = distance ÷ time', 'v = a × t', 'd = ½ a t²']],
+    'physics/forces': [`Newton's first law: an object keeps doing what it is doing unless a net force acts on it. The second law: force equals mass times acceleration, F = m × a. The third law: every action has an equal and opposite reaction. Weight is the pull of gravity, W = m × g, with g about 10 m/s². Example: a 3 kg mass accelerating at 4 m/s² needs 12 N.`,
+      ['F = m × a', 'Action = −Reaction', 'Weight W = m × g  (g ≈ 10)']],
+    'physics/energy': [`Energy is the ability to do work, and work is force times distance. Kinetic energy is ½mv² and gravitational potential energy is mgh. Energy is never lost, only transformed. Example: a 1 kg ball moving at 4 m/s has KE = ½ × 1 × 16 = 8 J.`,
+      ['Work = force × distance', 'KE = ½ m v²', 'PE = m g h']],
+    'physics/electric': [`Voltage (V) pushes current (I) through a resistance (R). Ohm's law says V = I × R. Power is P = V × I. Example: 9 volts across 3 ohms gives I = 9 ÷ 3 = 3 amps, and the power is 9 × 3 = 27 watts.`,
+      ['V = I × R', 'P = V × I', '9 V, 3 Ω → 3 A, 27 W']],
+
+    'biology/cells': [`Cells are the basic units of life. The nucleus holds the DNA. Mitochondria release energy from food as ATP. Chloroplasts, found in plants, capture light for photosynthesis. The cell membrane controls what enters and leaves, and plant cells also have a rigid cell wall.`,
+      ['Nucleus: DNA', 'Mitochondria: energy (ATP)', 'Chloroplast: photosynthesis', 'Membrane: controls entry and exit']],
+    'biology/genetics': [`Genes come in versions called alleles, one from each parent. A dominant allele, written as a capital letter, shows whenever it is present. A recessive one, lowercase, only shows with two copies. The genotype is the letters and the phenotype is the look. A Punnett square shows the possible offspring: crossing Aa × Aa gives 1 AA, 2 Aa, and 1 aa, so 1/4 are aa.`,
+      ['Genotype = letters, phenotype = look', 'Dominant (A) hides recessive (a)', 'Aa × Aa → 1 AA : 2 Aa : 1 aa']],
+    'biology/body': [`The heart pumps blood around the body. The lungs bring oxygen in and carbon dioxide out. Digestion starts in the mouth and stomach, and the small intestine absorbs most nutrients through tiny folds called villi. The brain and nerves coordinate everything.`,
+      ['Heart: pumps blood', 'Lungs: O₂ in, CO₂ out', 'Small intestine: absorbs nutrients']],
+    'biology/ecology': [`Producers, like plants, make food from sunlight. Consumers eat other organisms: herbivores eat plants, carnivores eat animals, and omnivores eat both. Decomposers break down dead matter. Energy flows up a food chain, and only about 10 percent passes to each next level.`,
+      ['Producers → consumers → decomposers', 'Herbivore: plants · carnivore: animals', 'About 10% of energy moves up each level']],
+
+    'earth/solar': [`Our solar system has eight planets orbiting the Sun, in order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune. The inner four are rocky and the outer four are giants. The Sun's gravity keeps everything in orbit. Mercury is closest to the Sun, and Jupiter is the largest planet.`,
+      ['Mercury Venus Earth Mars', 'Jupiter Saturn Uranus Neptune', 'Gravity holds the orbits']],
+    'earth/earthsci': [`Earth has layers: the crust, the mantle, the outer core, and the inner core. The water cycle moves water by evaporation, condensation, and precipitation. Rocks are igneous (cooled magma or lava), sedimentary (layers of settled material), or metamorphic (changed by heat and pressure).`,
+      ['Crust → mantle → outer core → inner core', 'Evaporation → condensation → precipitation', 'Igneous · sedimentary · metamorphic']],
+
+    'environment/climate': [`Burning fossil fuels releases carbon dioxide, a greenhouse gas that traps heat in the atmosphere. Renewable energy, like solar and wind, replenishes naturally, while fossil fuels are nonrenewable. Biodiversity, the variety of species, helps ecosystems stay healthy.`,
+      ['Fossil fuels → CO₂ → trapped heat', 'Renewable: solar, wind', 'Biodiversity = variety of life']],
+    'environment/resources': [`Fossil fuels, which are coal, oil, and natural gas, formed from ancient life over millions of years. Deforestation clears forests, which harms habitats and releases carbon. To cut waste, the motto is reduce, reuse, recycle, in that order of priority.`,
+      ['Coal, oil, gas = fossil fuels', 'Deforestation: forests removed', 'Reduce → reuse → recycle']],
+
+    'cs/prog': [`A program is a list of instructions. A variable stores a value under a name, like x = 5. A loop repeats actions: for i in range(3) runs three times, with i being 0, 1, and 2. Python follows the order of operations, so 2 + 3 * 4 is 14, not 20.`,
+      ['x = 5   (variable)', 'for i in range(3): runs 3 times', '2 + 3 * 4 = 14']],
+    'cs/binary': [`Computers use binary, only 0s and 1s. Each place is a power of 2: 1, 2, 4, 8, and so on. So 1011 is 8 + 0 + 2 + 1 = 11. Boolean logic uses True and False: AND is true only if both sides are true, OR is true if at least one is, and NOT flips the value.`,
+      ['Places: 8 4 2 1', '1011 = 8 + 2 + 1 = 11', 'AND needs both true']],
+
+    'testprep/satmath': [`On SAT-style algebra, look for shortcuts before solving fully. Sometimes the expression you are asked for is a multiple of the one you are given. Slope is rise over run, and to evaluate f(x) you replace x with the number. Example: if x + 2 = 5, then 3x + 6 = 3(x + 2) = 15.`,
+      ['Look for a multiple of the given expression', 'Slope = rise ÷ run', 'f(4): replace x with 4']],
+    'testprep/vocab': [`To work out an unfamiliar word, use word parts and context. Prefixes like anti- mean against, and bene- means good. For example, "malevolent" contains mal-, meaning bad, so it describes someone who wishes harm.`,
+      ['anti- = against', 'bene- = good · mal- = bad', 'Use context clues too']],
+
+    'english/pos': [`Nouns name things, verbs show action or being, adjectives describe nouns, and adverbs describe verbs, adjectives, or other adverbs, often ending in -ly. In "The tall girl ran quickly", "girl" is a noun, "tall" is an adjective, "ran" is a verb, and "quickly" is an adverb.`,
+      ['noun: name · verb: action', 'adjective: describes a noun', 'adverb: describes how (-ly)']],
+    'english/grammar': [`Some common mix-ups: "their" shows ownership, "there" points to a place, and "they're" means "they are". After a preposition like "to" or "between", use object pronouns, so it is "between you and me". A question ends with a question mark and a statement with a period.`,
+      ["their = owns · there = place · they're = they are", 'After a preposition: me, him, her, us, them', 'Question → question mark']],
+    'english/devices': [`Literary devices add meaning. A simile compares using "like" or "as". A metaphor says one thing is another. Personification gives human traits to non-human things, as in "the wind whispered". Conflict, the central struggle, drives the plot.`,
+      ['Simile: like / as', 'Metaphor: A is B', 'Personification: human traits for things']],
+    'english/essay': [`A strong essay has an introduction that ends in a thesis statement, which is the main argument. Each body paragraph starts with a topic sentence, then gives evidence and explanation. The conclusion restates the thesis and wraps up.`,
+      ['Intro → thesis', 'Body: topic sentence + evidence', 'Conclusion: restate the thesis']],
+
+    'geography/capitals': [`A capital is where a country's government sits. Some well-known ones: France, Paris. Japan, Tokyo. Brazil, Brasília, not Rio. Australia, Canberra. Canada, Ottawa. A good tip is to learn capitals one region at a time.`,
+      ['France → Paris', 'Japan → Tokyo', 'Brazil → Brasília']],
+    'geography/maps': [`There are seven continents and five oceans: the Pacific, Atlantic, Indian, Southern, and Arctic. The Pacific is the largest. Egypt and the Nile are in Africa, and the Amazon in South America is that continent's longest river.`,
+      ['7 continents · 5 oceans', 'Largest ocean: Pacific', 'Nile → Africa · Amazon → South America']],
+    'geography/physical': [`Lines of latitude run east to west, and the Equator at 0 degrees splits Earth into the northern and southern hemispheres. Lines of longitude run north to south. Mount Everest is the highest peak above sea level, and the Sahara is the largest hot desert.`,
+      ['Equator = 0° latitude', 'Everest: highest peak', 'Sahara: largest hot desert']],
+
+    'civics/branches': [`The US government has three branches that check each other. The legislative branch, Congress, made of the House and the Senate, makes laws. The executive branch, led by the President, carries them out. The judicial branch, the courts led by the Supreme Court, interprets them.`,
+      ['Legislative: Congress makes laws', 'Executive: President carries them out', 'Judicial: courts interpret them']],
+    'civics/constitution': [`The Constitution is the nation's highest law. Its first ten amendments are the Bill of Rights, which protect individual freedoms. The First Amendment covers speech, religion, press, assembly, and petition. Each state has two senators, while House seats depend on population.`,
+      ['Bill of Rights = first 10 amendments', '1st Amendment: speech, religion, press', 'Senate: 2 per state']],
+
+    'economics/supply': [`Supply is how much sellers offer, and demand is how much buyers want. If demand rises while supply stays the same, prices go up. If there is a surplus of unsold goods, prices tend to fall. Scarcity, not having enough resources for all wants, is why people must make choices.`,
+      ['Demand ↑, supply same → price ↑', 'Surplus → price ↓', 'Scarcity → choices']],
+    'economics/finance': [`Saving means setting money aside. A budget plans your income and spending. Interest is money earned on savings or paid on loans. Simple interest equals principal times rate times time. Example: $200 at 5% for 3 years earns 200 × 0.05 × 3 = $30.`,
+      ['Simple interest = P × r × t', '$200 · 5% · 3 yr = $30']],
+
+    'psychology/intro': [`Psychology studies the mind and behavior. Sigmund Freud founded psychoanalysis and stressed the unconscious. In classical conditioning, discovered by Ivan Pavlov, a neutral signal like a bell becomes linked with food. Neuroplasticity is the brain's ability to change and adapt with learning.`,
+      ['Freud: psychoanalysis', 'Pavlov: classical conditioning', 'Neuroplasticity: the brain adapts']],
+
+    'art/arthistory': [`Renaissance art, such as Leonardo da Vinci's Mona Lisa, focused on realism and perspective. Impressionists like Claude Monet painted light and fleeting moments with quick brushwork. Post-impressionist Vincent van Gogh used bold color and swirling strokes in The Starry Night.`,
+      ['Leonardo: Renaissance, Mona Lisa', 'Monet: Impressionism', 'Van Gogh: The Starry Night']],
+    'art/music': [`In 4/4 time there are four beats in each measure. A whole note lasts 4 beats, a half note lasts 2, and a quarter note lasts 1. Music is written on a staff of 5 lines.`,
+      ['4/4 = four beats per measure', 'Whole 4 · half 2 · quarter 1', 'Staff: 5 lines']],
+
+    'health/nutrition': [`Carbohydrates are the body's main energy source, proteins build and repair tissue, and fats store energy. Vitamins and minerals support health: calcium builds bones, and your skin makes vitamin D in sunlight. A balanced meal mixes all of these.`,
+      ['Carbohydrates → energy', 'Calcium → bones', 'Sunlight → vitamin D']],
+
+    'french/greetings': [`"Bonjour" is hello, "salut" is a casual hi, "au revoir" is goodbye, and "merci" is thank you. "Merci beaucoup" means thank you very much.`,
+      ['"Bonjour" = hello', '"Au revoir" = goodbye', '"Merci beaucoup" = thank you very much']],
+    'french/grammar': [`French nouns are masculine, "le", or feminine, "la". "Être" means to be: "je suis, tu es, il est, nous sommes". Regular "-er" verbs drop the "-er" and add endings: "-e, -es, -e, -ons, -ez, -ent". So "parler" gives "je parle" and "nous parlons".`,
+      ['"le" masculine · "la" feminine', 'je suis · tu es · il est', '-er verbs: -e -es -e -ons -ez -ent']],
+    'french/numcolors': [`Numbers one to ten: "un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix". Colors: "rouge" is red, "bleu" is blue, "vert" is green, "jaune" is yellow, "noir" is black, and "blanc" is white.`,
+      ['un deux trois quatre cinq', 'six sept huit neuf dix', 'rouge red · bleu blue · vert green']],
+
+    'german/greetings': [`"Hallo" is hello, "guten Morgen" is good morning, "guten Tag" is good day, and "auf Wiedersehen" is goodbye. "Danke" is thank you and "bitte" means please or you're welcome.`,
+      ['"Hallo" = hello', '"Guten Morgen" = good morning', '"Danke" = thank you']],
+    'german/grammar': [`German nouns are capitalized and have genders: "der, die, das". "Sein" means to be: "ich bin, du bist, er ist, wir sind". For regular verbs, take the stem and add endings: "-e, -st, -t, -en, -t, -en". So "machen" gives "ich mache" and "wir machen". "Und" means and.`,
+      ['der · die · das', 'ich bin · du bist · er ist', 'wir machen · "und" = and']],
+    'german/numcolors': [`Numbers one to ten: "eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn". Colors: "rot" is red, "blau" is blue, "grün" is green, "gelb" is yellow, "schwarz" is black, and "weiß" is white.`,
+      ['eins zwei drei vier fünf', 'sechs sieben acht neun zehn', 'rot red · blau blue · grün green']],
+
+    'italian/greetings': [`"Ciao" means hi or bye, "buongiorno" is good morning, "buonasera" is good evening, "grazie" is thank you, and "prego" is you're welcome. "Come stai?" asks how you are.`,
+      ['"Ciao" = hi / bye', '"Buonasera" = good evening', '"Come stai?" = How are you?']],
+    'italian/grammar': [`"Essere" means to be: "io sono, tu sei, lui è, noi siamo". Regular "-are" verbs drop the "-are" and add: "-o, -i, -a, -iamo, -ate, -ano". So "parlare" gives "io parlo". "Casa" means house or home.`,
+      ['io sono · tu sei · lui è', '-are verbs: -o -i -a -iamo -ate -ano', '"casa" = house, home']],
+    'italian/numcolors': [`Numbers one to ten: "uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci". Colors: "rosso" is red, "blu" is blue, "verde" is green, "giallo" is yellow, "nero" is black, and "bianco" is white.`,
+      ['uno due tre quattro cinque', 'sei sette otto nove dieci', 'rosso red · blu blue · verde green']],
+  };
+
+  const lessons = {};
+  for (const [k, [say, board]] of Object.entries(L)) lessons[k] = { say, board };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = lessons;
+  else Object.assign(root.Tutor.LESSONS, lessons);
+})(typeof window !== 'undefined' ? window : this);

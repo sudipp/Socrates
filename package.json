@@ -1,0 +1,17 @@
+{
+  "name": "socrates-tutor",
+  "version": "1.0.0",
+  "description": "Voice-first Socratic AI tutor with a shared whiteboard: Math, Chemistry, History, Spanish",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/engine.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438"
+  }
+}

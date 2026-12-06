@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Socrates — the AI tutor that asks, not tells</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sign in -->
+  <main id="view-signin" class="view center">
+    <form id="signin-form" class="card narrow">
+      <div class="logo">Σ</div>
+      <h1>Come on in.</h1>
+      <p class="muted">Sign in or create an account.</p>
+      <label>Your name
+        <input id="si-name" type="text" required autocomplete="given-name" placeholder="Alex" />
+      </label>
+      <label>Email address
+        <input id="si-email" type="email" required autocomplete="email" placeholder="you@example.com" />
+      </label>
+      <button class="btn primary" type="submit">Continue</button>
+      <p class="tiny muted">Your profile and progress are stored only in this browser.</p>
+    </form>
+  </main>
+
+  <!-- Home -->
+  <main id="view-home" class="view hidden">
+    <header class="topbar">
+      <div class="brand"><span class="logo sm">Σ</span> Socrates</div>
+      <div class="topbar-right">
+        <span id="mode-badge" class="badge"></span>
+        <span id="hello" class="muted"></span>
+        <button id="signout" class="btn ghost sm">Sign out</button>
+      </div>
+    </header>
+    <section class="container">
+      <h2>What shall we learn today?</h2>
+      <p class="muted">Pick a skill. I'll ask questions, you talk it through — out loud or by typing.</p>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search subjects or skills…" aria-label="Search subjects" />
+        <div id="cats" class="cats"></div>
+      </div>
+      <form id="custom-form" class="custom">
+        <strong>Any topic</strong>
+        <input id="custom-topic" type="text" placeholder="e.g. Photosynthesis, the French Revolution, quadratic formula…" required />
+        <select id="custom-subject" aria-label="Subject">
+          <option>General</option>
+        </select>
+        <button class="btn primary sm" type="submit">Start</button>
+        <span id="custom-note" class="tiny muted"></span>
+      </form>
+      <div id="subjects" class="subjects"></div>
+      <p id="no-results" class="muted hidden">No subjects match your search.</p>
+
+      <h2>Recent sessions</h2>
+      <div id="history" class="history"></div>
+    </section>
+  </main>
+
+  <!-- Session -->
+  <main id="view-session" class="view hidden session">
+    <header class="topbar">
+      <div class="brand"><span id="s-icon" class="logo sm"></span> <span id="s-title"></span></div>
+      <div class="topbar-right">
+        <label class="inline tiny">Speed
+          <select id="speed" aria-label="Speaking speed">
+            <option value="1">Normal</option>
+            <option value="1.15">Brisk</option>
+            <option value="1.3">Fast</option>
+            <option value="1.5">Very fast</option>
+          </select>
+        </label>
+        <label class="inline tiny">Voice
+          <select id="accent" aria-label="English accent">
+            <option value="en-GB">British</option>
+            <option value="en-US">American</option>
+          </select>
+        </label>
+        <label class="inline tiny"><input type="checkbox" id="voice-on" checked /> Tutor voice</label>
+        <label class="inline tiny"><input type="checkbox" id="hands-free" /> Hands-free</label>
+        <button id="end" class="btn danger sm">End session</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="board-wrap">
+        <div id="notes" class="notes" aria-live="polite"></div>
+        <div class="tools">
+          <button class="swatch active" data-color="#1e293b" style="background:#1e293b" title="Black"></button>
+          <button class="swatch" data-color="#2563eb" style="background:#2563eb" title="Blue"></button>
+          <button class="swatch" data-color="#dc2626" style="background:#dc2626" title="Red"></button>
+          <button id="eraser" class="btn ghost sm">Eraser</button>
+          <button id="clear" class="btn ghost sm">Clear</button>
+          <span class="tiny muted" id="pad-hint">Work out your thinking here.</span>
+          <label class="inline tiny hidden" id="share-wrap"><input type="checkbox" id="share-drawing" checked /> Show my drawing to the tutor</label>
+        </div>
+        <canvas id="pad"></canvas>
+      </section>
+
+      <section class="chat">
+        <div id="log" class="log" aria-live="polite"></div>
+        <div id="listening" class="listening hidden">Listening… speak now</div>
+        <div id="attachments" class="attachments hidden"></div>
+        <form id="chat-form" class="composer">
+          <button type="button" id="attach" class="mic hidden" title="Attach a photo or PDF" aria-label="Attach a photo or PDF">📎</button>
+          <input id="file-input" type="file" accept="image/*,application/pdf" multiple hidden />
+          <button type="button" id="mic" class="mic" title="Talk to the tutor" aria-label="Talk">🎤</button>
+          <input id="chat-input" type="text" autocomplete="off" placeholder="Type or tap the mic to answer…" />
+          <button class="btn primary" type="submit">Send</button>
+        </form>
+        <div class="quick">
+          <button class="chip" data-q="Please explain this to me">Teach me</button>
+          <button class="chip" data-q="I need a hint">Hint</button>
+          <button class="chip" data-q="I'm confused">I'm confused</button>
+          <button class="chip" data-q="Show me the answer">Show answer</button>
+          <button type="button" id="retry-llm" class="chip hidden">Retry live AI</button>
+          <select id="mic-lang" title="Microphone language" class="chip"></select>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="summary">
+    <h2>Session summary</h2>
+    <div id="summary-body"></div>
+    <form method="dialog"><button class="btn primary">Back to home</button></form>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="bank.js"></script>
+  <script src="lessons.js"></script>
+  <script src="extra-stem.js"></script>
+  <script src="extra-humanities.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
