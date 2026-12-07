@@ -65,6 +65,19 @@ $env:AZURE_SPEECH_REGION = "uksouth"
 
 The Voice menu (British or American) then uses the cloud voice, with matching Spanish, French, German and Italian voices for quoted phrases. If the cloud voice fails, the app falls back to browser voices. The key must be for a Speech or multi-service AI Services resource; an Azure OpenAI key does not work.
 
+## Agent readiness
+
+The site publishes what AI agents look for, all served from `public/` by `server.js`:
+
+- `/robots.txt` (crawling allowed, `Content-Signal`, `Sitemap:`), `/sitemap.xml` (`lastmod` follows the newest file date), `/llms.txt`
+- Homepage `<head>`: description, canonical, alternate links and JSON-LD (`Organization`, `WebSite`, `WebApplication`)
+- Markdown version of the homepage at `/index.md`, also returned for `/` when the request says `Accept: text/markdown`
+- A `Link` header on the homepage pointing at `llms.txt` and the Markdown version
+
+URLs in these files use the `__SITE_URL__` placeholder, filled in from `SITE_URL` (default `https://www.socrates.perspireai.com`). Set `SITE_URL` when serving from another domain.
+
+Not published yet, on purpose: an MCP server card (there is no MCP server), `sameAs` profiles, a public phone, address or email, and about, contact and terms pages. Add them when the facts exist.
+
 ## Features
 
 - Teaches, not just quizzes: every skill opens with a short lesson and a worked example (spoken and written on the whiteboard) before the first question. "Teach me" or "I'm confused" re-explains it; wrong answers get progressive hints, then a full walkthrough. Lessons live in `public/lessons.js`. The live AI follows the same teach, try, respond loop and gets the lesson as reference notes.

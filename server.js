@@ -69,7 +69,39 @@ const MIME = {
   '.svg': 'image/svg+xml',
   '.json': 'application/json',
   '.ico': 'image/x-icon',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
 };
+
+/* ---------- agent readiness: robots.txt, sitemap.xml, llms.txt, Markdown homepage ---------- */
+// Public origin used for canonical, sitemap, robots.txt and llms.txt URLs; override with SITE_URL when deploying elsewhere.
+const SITE_URL = (process.env.SITE_URL || 'https://www.socrates.perspireai.com').replace(/\/+$/, '');
+const FILLED = new Set(['.html', '.txt', '.xml', '.md']);
+const HOME_LINKS = '</llms.txt>; rel="alternate"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"';
+
+// Newest modification date of the site's files, so the sitemap's lastmod follows the content.
+function lastModified() {
+  const newest = fs.readdirSync(PUBLIC).reduce((t, f) => Math.max(t, fs.statSync(path.join(PUBLIC, f)).mtimeMs), 0);
+  return new Date(newest).toISOString().slice(0, 10);
+}
+
+function fillPlaceholders(text) {
+  return text.split('__SITE_URL__').join(SITE_URL).split('__LASTMOD__').join(lastModified());
+}
+
+// True when the client asks for text/markdown and ranks it at least as high as HTML (browsers never list it).
+function prefersMarkdown(accept = '') {
+  const q = {};
+  for (const part of accept.split(',')) {
+    const [type, ...params] = part.trim().toLowerCase().split(';');
+    const qp = params.map((p) => p.trim()).find((p) => p.startsWith('q='));
+    q[type] = qp ? parseFloat(qp.slice(2)) || 0 : 1;
+  }
+  const md = q['text/markdown'] ?? 0;
+  const html = q['text/html'] ?? q['*/*'] ?? 0;
+  return md > 0 && md >= html;
+}
 
 function systemPrompt({ subject, skill, name, mastery, lesson }) {
   return [
@@ -363,16 +395,28 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  if (req.method !== 'GET') return json(res, 405, { error: 'method not allowed' });
+  if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'method not allowed' });
 
-  let rel = decodeURIComponent(url.pathname);
-  if (rel === '/') rel = '/index.html';
+  let rel;
+  try {
+    rel = decodeURIComponent(url.pathname);
+  } catch {
+    return json(res, 400, { error: 'bad request' });
+  }
+  const isHome = rel === '/';
+  if (isHome) rel = prefersMarkdown(req.headers.accept) ? '/index.md' : '/index.html';
   const file = path.normalize(path.join(PUBLIC, rel));
   if (!file.startsWith(PUBLIC + path.sep)) return json(res, 403, { error: 'forbidden' });
   fs.readFile(file, (err, buf) => {
     if (err) return json(res, 404, { error: 'not found' });
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
-    res.end(buf);
+    const ext = path.extname(file);
+    const headers = { 'Content-Type': MIME[ext] || 'application/octet-stream' };
+    if (isHome) {
+      headers.Vary = 'Accept';
+      headers.Link = HOME_LINKS;
+    }
+    res.writeHead(200, headers);
+    res.end(FILLED.has(ext) ? fillPlaceholders(buf.toString('utf8')) : buf);
   });
 });
 

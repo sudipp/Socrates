@@ -1,0 +1,14 @@
+# Socrates
+
+> A voice-first AI tutor for middle and high school students. It teaches with short lessons and worked examples, then checks understanding with guided questions, hints and a shared whiteboard. It covers math, science, history, English, geography, civics, economics, languages and SAT-style test prep.
+
+Socrates runs in the web browser. Learners sign in with a name and email to create a profile that is stored only in their own browser, then pick a subject and skill.
+
+## Pages
+
+- [Socrates app](__SITE_URL__/): the tutor itself; choose a subject and skill, then talk or type your answers
+- [Homepage as Markdown](__SITE_URL__/index.md): a plain-text description of the subjects and features
+
+## Optional
+
+- [Sitemap](__SITE_URL__/sitemap.xml): machine-readable list of pages
